@@ -1,0 +1,610 @@
+هنا صفحة شخصية ثابتة في ملف HTML واحد للمهندس عمران:
+
+```html
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>عمران المهندس | الصفحة الشخصية</title>
+    <!-- Google Fonts (Arabic + English) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #eef2f9 0%, #d9e2ef 100%);
+            color: #1a2a3f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* cards style */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* header hero section */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1c4e6e 100%);
+            border-radius: 2rem;
+            padding: 2.8rem 2rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "⚙️";
+            font-size: 10rem;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.35rem;
+            font-weight: 500;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.12);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+        }
+
+        .hero-photo {
+            background: #f4f9ff;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            border: 4px solid white;
+        }
+
+        .hero-photo i {
+            font-size: 5rem;
+            color: #1c4e6e;
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: linear-gradient(120deg, #1c4e6e, #0f2c3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-right: 4px solid #2c7da0;
+            padding-right: 1rem;
+        }
+
+        /* about & cards grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.8rem;
+        }
+
+        @media (max-width: 780px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        .info-panel {
+            padding: 1.8rem;
+        }
+
+        .info-panel p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .info-panel i {
+            width: 2rem;
+            color: #2c7da0;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background: #eef3fc;
+            padding: 0.2rem 0.6rem;
+            border-radius: 24px;
+            font-weight: 600;
+            color: #0f4c5f;
+        }
+
+        /* skills container */
+        .skills-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .skill-tag {
+            background: #e2ebf3;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            color: #1a4b65;
+        }
+        .skill-tag i {
+            margin-left: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* projects section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 2rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #bfd9e8;
+        }
+        .project-icon {
+            font-size: 2.3rem;
+            color: #2c7da0;
+            margin-bottom: 1rem;
+        }
+        .project-card h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .project-card p {
+            color: #2d4a66;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .tech-badge {
+            background: #eef2f9;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* interests and contact */
+        .interests-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin: 1rem 0 2rem;
+        }
+        @media (max-width: 650px) {
+            .interests-contact {
+                grid-template-columns: 1fr;
+            }
+        }
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+        .interest-item {
+            background: #f0f6fa;
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f8fafd;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #1f506b;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #e0edf5;
+        }
+        .contact-link i {
+            font-size: 1.4rem;
+            width: 1.8rem;
+            color: #1f6e93;
+        }
+        .contact-link:hover {
+            background: #e7f0f8;
+            transform: translateX(5px);
+            border-color: #b9d2e3;
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: #4a627a;
+            font-size: 0.85rem;
+        }
+
+        hr {
+            margin: 0.5rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde8, transparent);
+        }
+
+        button, .fake-btn {
+            background: none;
+            border: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>عمران <span style="font-weight: 600;">المهندس</span></h1>
+                <div class="tagline">
+                    <i class="fas fa-microchip"></i> مهندس معماري & مطور حلول تقنية
+                    <span class="badge"><i class="fas fa-heart"></i> عازب / متفرغ للإبداع</span>
+                </div>
+                <p style="max-width: 550px; opacity: 0.9; margin: 0.75rem 0;">أحول الأفكار إلى واقع ملموس بتصاميم ذكية وحلول هندسية متكاملة. شغوف بالبناء والابتكار.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><i class="fas fa-calendar-alt"></i> 6+ سنوات خبرة</div>
+                    <div class="stat-item"><i class="fas fa-drafting-compass"></i> 25+ مشروع هندسي</div>
+                    <div class="stat-item"><i class="fas fa-code"></i> 15+ مشروع تقني</div>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- About + Personal info grid -->
+    <div class="about-grid">
+        <div class="card info-panel">
+            <div class="section-title"><i class="fas fa-user-circle"></i> نبذة عني</div>
+            <p><i class="fas fa-smile"></i> أنا <strong>عمران</strong>، مهندس معماري ومطور تقني، أدمج بين الإبداع الهندسي وأدوات البرمجة الحديثة لتصميم مشاريع متكاملة. أؤمن بأن العمارة الذكية تبدأ من فهم عميق للتفاصيل واحتياجات الإنسان.</p>
+            <p><i class="fas fa-map-marker-alt"></i> الموقع: <span class="highlight">اليمن – صنعاء</span> (أعمل عن بعد محلياً ودولياً)</p>
+            <p><i class="fas fa-graduation-cap"></i> بكالوريوس الهندسة المعمارية – جامعة العلوم والتكنولوجيا، بتقدير امتياز.</p>
+            <p><i class="fas fa-certificate"></i> شهادات معتمدة: BIM Level 2 | AutoCAD Professional | UI/UX fundamentals</p>
+        </div>
+        <div class="card info-panel">
+            <div class="section-title"><i class="fas fa-cogs"></i> المهارات الأساسية</div>
+            <div class="skills-box">
+                <span class="skill-tag"><i class="fab fa-figma"></i> التصميم المعماري</span>
+                <span class="skill-tag"><i class="fas fa-cube"></i> BIM / Revit</span>
+                <span class="skill-tag"><i class="fas fa-drafting-compass"></i> AutoCAD</span>
+                <span class="skill-tag"><i class="fab fa-html5"></i> HTML5 & CSS3</span>
+                <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                <span class="skill-tag"><i class="fas fa-mobile-alt"></i> تصميم متجاوب</span>
+                <span class="skill-tag"><i class="fas fa-chart-line"></i> إدارة مشاريع</span>
+                <span class="skill-tag"><i class="fas fa-palette"></i> هوية بصرية</span>
+            </div>
+            <hr>
+            <p><i class="fas fa-globe"></i> اللغات: العربية (اللغة الأم) ، الإنجليزية (مستوى متقدم – كتابة ومحادثة تقنية).</p>
+            <p><i class="fas fa-tasks"></i> حاليًا: أعمل على مشاريع هندسية ذكية وتطوير واجهات تفاعلية لشركات مقاولات.</p>
+        </div>
+    </div>
+
+    <!-- المشاريع الهندسية والتقنية -->
+    <div class="card" style="padding: 1.8rem 1.8rem 2rem; margin-bottom: 2rem;">
+        <div class="section-title"><i class="fas fa-project-diagram"></i> أبرز المشاريع</div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-building"></i></div>
+                <h3>مركز الابتكار المعماري</h3>
+                <p>تصميم وتنفيذ نموذج BIM لمبنى إداري بمساحة 5000 م²، باستخدام تقنيات الاستدامة والتهوية الطبيعية.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Revit</span>
+                    <span class="tech-badge">AutoCAD</span>
+                    <span class="tech-badge">Energy Analysis</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-draw-polygon"></i></div>
+                <h3>منصة "معماري" الرقمية</h3>
+                <p>تطوير موقع إلكتروني تفاعلي للاستشارات الهندسية، يضم معرض مشاريع وحاسبة تقدير التكاليف.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">HTML/CSS/JS</span>
+                    <span class="tech-badge">Responsive</span>
+                    <span class="tech-badge">UI/UX</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-home"></i></div>
+                <h3>وحدات سكنية ذكية</h3>
+                <p>تصميم معماري متكامل لمجمع سكني مكون من 12 فيلا مع دمج أنظمة المنزل الذكي (IoT).</p>
+                <div class="project-tech">
+                    <span class="tech-badge">SketchUp</span>
+                    <span class="tech-badge">Lumion</span>
+                    <span class="tech-badge">BIM 360</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-chart-simple"></i></div>
+                <h3>لوحة تحكم إدارة المشاريع</h3>
+                <p>واجهة ويب لإدارة المهام والجداول الزمنية لمكاتب الهندسة، مع تقارير تفاعلية.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Chart.js</span>
+                    <span class="tech-badge">Flex/Grid</span>
+                    <span class="tech-badge">LocalStorage</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الاهتمامات + وسائل التواصل -->
+    <div class="interests-contact">
+        <div class="card info-panel">
+            <div class="section-title"><i class="fas fa-heart"></i> اهتماماتي & هوايات</div>
+            <div class="interest-list">
+                <span class="interest-item"><i class="fas fa-camera-retro"></i> التصوير المعماري</span>
+                <span class="interest-item"><i class="fas fa-book-open"></i> قراءة في التكنولوجيا</span>
+                <span class="interest-item"><i class="fas fa-hiking"></i> الرحلات الجبلية</span>
+                <span class="interest-item"><i class="fas fa-chess-queen"></i> الشطرنج</span>
+                <span class="interest-item"><i class="fas fa-microphone-alt"></i> التحدث عن الابتكار</span>
+            </div>
+            <hr>
+            <p style="margin-top: 1rem;"><i class="fas fa-quote-right"></i> "العمارة الجيدة تلهم، والتقنية المبتكرة تمكن. أنا أعيش لأخلق فضاءات تحكي قصة الإنسان."</p>
+            <div style="margin-top: 1rem; background: #eef2f9; border-radius: 40px; padding: 0.5rem 1rem; text-align: center; font-size: 0.9rem;">
+                <i class="fas fa-ring" style="color:#2c7da0;"></i> عازب : متفرغ بالكامل لشغفي الهندسي والتقني
+            </div>
+        </div>
+
+        <div class="card info-panel">
+            <div class="section-title"><i class="fas fa-address-card"></i> تواصل معي</div>
+            <div class="contact-links">
+                <a href="#" class="contact-link" id="emailBtn">
+                    <i class="fas fa-envelope"></i> <span>imran.engineer@imran.dev</span>
+                    <i class="fas fa-copy" style="margin-right: auto; opacity: 0.6; font-size: 0.9rem;"></i>
+                </a>
+                <a href="#" class="contact-link" id="phoneBtn">
+                    <i class="fas fa-phone-alt"></i> <span>+967 777 123 456</span>
+                    <i class="fas fa-copy" style="margin-right: auto; opacity: 0.6;"></i>
+                </a>
+                <a href="#" class="contact-link" target="_blank">
+                    <i class="fab fa-linkedin"></i> linkedin.com/in/imran-arch
+                </a>
+                <a href="#" class="contact-link" target="_blank">
+                    <i class="fab fa-github"></i> github.com/imran-engineer
+                </a>
+                <a href="#" class="contact-link" target="_blank">
+                    <i class="fab fa-behance"></i> behance.net/imran_arch
+                </a>
+            </div>
+            <div style="margin-top: 1.2rem; background: #eef3fa; border-radius: 20px; padding: 0.8rem; font-size: 0.85rem;">
+                <i class="fas fa-clock"></i> متاح للاستشارات والتعاون الهندسي والتقني — رد خلال 24 ساعة.
+            </div>
+        </div>
+    </div>
+
+    <!-- سطر إضافي: شهادة / كفاءات -->
+    <div class="card" style="padding: 1.2rem 1.8rem; margin-bottom: 0.5rem; text-align: center;">
+        <p><i class="fas fa-trophy" style="color:#f5b042;"></i> جائزة التميز الهندسي 2023 | مُقيّم معتمد في التصميم المستدام | عضو في نقابة المهندسين اليمنيين</p>
+    </div>
+
+    <div class="footer">
+        <i class="far fa-copyright"></i> 2025 المهندس عمران — تصميم شخصي يعكس الروح الهندسية. جميع الحقوق محفوظة.
+        <br><span style="font-size: 0.7rem;">صفحة ثابتة تعبر عن المسيرة المهنية والشغف بالبناء والتقنية</span>
+    </div>
+</div>
+
+<!-- Simple JavaScript for copy alerts (interactivity but still static page style) -->
+<script>
+    (function() {
+        // copy email
+        const emailBtn = document.getElementById('emailBtn');
+        if(emailBtn) {
+            emailBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const emailSpan = this.querySelector('span');
+                if(emailSpan) {
+                    const emailText = emailSpan.innerText;
+                    navigator.clipboard.writeText(emailText).then(() => {
+                        showToast('📧 تم نسخ البريد الإلكتروني: ' + emailText);
+                    }).catch(() => {
+                        alert('اضغط يدويًا: ' + emailText);
+                    });
+                }
+            });
+        }
+        // copy phone
+        const phoneBtn = document.getElementById('phoneBtn');
+        if(phoneBtn) {
+            phoneBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const phoneSpan = this.querySelector('span');
+                if(phoneSpan) {
+                    const phoneText = phoneSpan.innerText;
+                    navigator.clipboard.writeText(phoneText).then(() => {
+                        showToast('📞 تم نسخ رقم الهاتف: ' + phoneText);
+                    }).catch(() => {
+                        alert('رقم الهاتف: ' + phoneText);
+                    });
+                }
+            });
+        }
+
+        // small toast notification (lightweight)
+        function showToast(msg) {
+            let toast = document.querySelector('.custom-toast');
+            if(toast) toast.remove();
+            toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerText = msg;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '25px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#1f3e48';
+            toast.style.color = '#fff';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '60px';
+            toast.style.fontSize = '0.9rem';
+            toast.style.fontWeight = '500';
+            toast.style.zIndex = '9999';
+            toast.style.boxShadow = '0 8px 20px rgba(0,0,0,0.2)';
+            toast.style.backdropFilter = 'blur(4px)';
+            toast.style.fontFamily = "'Cairo', sans-serif";
+            toast.style.direction = 'rtl';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        // for any other contact links: prevent default but allow opening in new tab? we keep original behavior for linkedin/github/behance
+        // just add safe external blank targets are already there. No extra action.
+        const externalLinks = document.querySelectorAll('.contact-link[href*="linkedin"], .contact-link[href*="github"], .contact-link[href*="behance"]');
+        externalLinks.forEach(link => {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+    })();
+</script>
+<style>
+    /* style toast disappear animation */
+    .custom-toast {
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+        letter-spacing: 0.3px;
+    }
+    .contact-link {
+        cursor: pointer;
+    }
+    .hero, .card, .project-card {
+        transition: all 0.2s;
+    }
+    ::selection {
+        background: #c2e0f0;
+        color: #0a2a38;
+    }
+</style>
+</body>
+</html>
+```
